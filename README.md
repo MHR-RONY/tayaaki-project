@@ -47,7 +47,7 @@ I built both sides myself: a React and TypeScript single-page app, and an Expres
 - **Manual mobile-money payments done properly.** A reused transaction ID is refused, each order creates a payment record, and an admin confirms it. Cash on delivery collects the delivery charge first.
 - **An admin dashboard for a real shop.** Products with variants, size charts, banners, orders, payments, customers, reviews, newsletter, analytics, and manual entry of offline sales.
 
-> **Honest scope.** This was an earlier backend, written in plain JavaScript. It has no automated tests, and the order endpoint takes prices from the request. A few endpoints are still placeholders. The [Engineering notes](#-engineering-notes) list every limit and how I fixed the same problem in later projects.
+> **Honest scope.** This was an earlier backend, written in plain JavaScript. It has no automated tests, and the order endpoint takes prices from the request. A few endpoints are still placeholders.
 
 <img src="assets/divider.svg" width="100%" alt="">
 
@@ -335,20 +335,6 @@ src/
 | **The admin needs to notice new orders without refreshing** | The admin context polls order stats every 30 seconds and keeps the unread counts in `localStorage`. |
 | **Admin API calls failed with empty or non-JSON answers** | One generic helper reads the body as text first, handles an empty body, and returns a typed result. |
 | **Registering with Bangladesh phone numbers** | The validator normalises `+8800...` to `+880...` before checking that the phone is unique. |
-
-### What I would change today
-
-I list these on purpose. They are real limits of the version that is live. Most are already fixed in my later work, for example in [gramer-bazar-project](https://github.com/MHR-RONY/gramer-bazar-project).
-
-- **Server-side pricing.** The order uses the price and totals sent by the browser. I would load each product, price the lines on the server and recompute the promo discount, as I do in Gramer Bazar.
-- **Atomic stock.** Stock is read, changed and saved. Two simultaneous orders for the last unit can both pass. A conditional `findOneAndUpdate` with `stock >= quantity` closes this.
-- **Order numbers.** The next number is derived from the last order. Two orders at once can collide. A counter document with `$inc` would fix it.
-- **Placeholder endpoints.** About ten endpoints, such as order tracking and cancel, answer "to be implemented". Some admin report routes return fixed demo data.
-- **Tests.** There are none. First candidates: promo validation, the discount cap, and order creation.
-- **Typed backend.** The backend is plain JavaScript. My later backends use TypeScript and Zod.
-- **Rate limits.** The login limiter keeps its counters in memory, so it only covers one server process. It needs a shared store for several.
-- **Cleanup.** There are two error-handler files and a few duplicate API files in `src/lib`, left from iterations. I would remove them.
-- **Currency text.** A promo error message still shows a rupee sign. It should show the shop currency.
 
 <img src="assets/divider.svg" width="100%" alt="">
 

@@ -1,6 +1,6 @@
 // Demonstrates: order creation: sequential order numbers, duplicate transaction-ID check, stock check and decrement,
 // colour-matched line images, first-order address save, cart clear, payment record for manual verification,
-// and a non-blocking admin email. See the README for the known limits of this version.
+// and a non-blocking admin email.
 // Copied from the production source with only this header added. Not runnable on its own: the models, config and services around it are private.
 
 const catchAsync = require('../utils/catchAsync');
